@@ -1,5 +1,6 @@
 from datetime import timedelta
 from urllib.parse import quote
+import re
 import time
 
 import requests
@@ -124,7 +125,8 @@ class LinkedInProvider(SocialProvider):
             raise UserError(
                 "LinkedIn image publishing supports JPG, PNG, and GIF files."
             )
-        if not attachment.raw:
+        content = bytes(attachment.raw or b"")
+        if not content:
             raise UserError("The selected LinkedIn image attachment is empty.")
 
         headers = self._headers(token, version)
@@ -162,7 +164,7 @@ class LinkedInProvider(SocialProvider):
                     "Authorization": f"Bearer {token}",
                     "Content-Type": attachment.mimetype,
                 },
-                data=attachment.raw.content,
+                data=content,
                 timeout=self.timeout,
             )
         except requests.RequestException as exc:
@@ -256,9 +258,11 @@ class LinkedInProvider(SocialProvider):
             raise UserError(message)
 
         post_urn = response.headers.get("x-restli-id")
-        external_url = (
-            f"https://www.linkedin.com/feed/update/{post_urn}/" if post_urn else None
-        )
+        if not isinstance(post_urn, str) or not re.fullmatch(r"urn:li:(share|ugcPost):[1-9][0-9]*", post_urn):
+            raise AmbiguousPublishError(
+                "LinkedIn accepted the request without a valid post ID. Check LinkedIn before retrying."
+            )
+        external_url = f"https://www.linkedin.com/feed/update/{post_urn}/"
         return ProviderPublishResult(
             external_post_id=post_urn,
             external_url=external_url,

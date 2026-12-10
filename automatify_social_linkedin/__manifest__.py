@@ -1,6 +1,6 @@
 {
     "name": "Social Publisher LinkedIn",
-    "version": "20.0.1.2.3",
+    "version": "20.0.1.2.4",
     "summary": "LinkedIn connector for Social Publisher",
     "author": "Automatify Pty Ltd",
     "website": "https://automatify.com.au",
