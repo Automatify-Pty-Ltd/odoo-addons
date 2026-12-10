@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_automatify_website" model="ir.actions.act_url">
+        <field name="name">Social Publisher (Free)</field>
+        <field name="url">https://automatify.com.au/?utm_source=odoo_addon&amp;utm_medium=referral&amp;utm_campaign=odoo_social_free&amp;utm_content=automatify_social</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_automatify_website" name="Automatify website (Free)"
+              parent="menu_automatify_social_root" sequence="80"/>
+    <menuitem id="menu_automatify_website_link" name="Social Publisher (Free)"
+              parent="menu_automatify_website" action="action_automatify_website" sequence="10"/>
+</odoo>
