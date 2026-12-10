@@ -1,6 +1,6 @@
 {
     "name": "Social Publisher X",
-    "version": "20.0.1.2.2",
+    "version": "20.0.1.2.3",
     "summary": "X connector for Social Publisher",
     "author": "Automatify Pty Ltd",
     "website": "https://automatify.com.au",
@@ -13,6 +13,7 @@
         "security/ir.access.csv",
         "views/social_account_views.xml",
         "views/x_settings_views.xml",
+        "views/automatify_website.xml",
     ],
     "images": [
         "static/description/banner.png",

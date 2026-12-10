@@ -1,6 +1,6 @@
 {
     "name": "Social Publisher",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.2.2",
     "summary": "Open social publishing core for Odoo Community",
     "author": "Automatify Pty Ltd",
     "website": "https://automatify.com.au",
@@ -15,6 +15,7 @@
         "views/social_post_views.xml",
         "views/social_menus.xml",
         "data/social_cron.xml",
+        "views/automatify_website.xml",
     ],
     "images": [
         "static/description/banner.png",

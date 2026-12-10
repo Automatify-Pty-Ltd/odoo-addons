@@ -1,6 +1,6 @@
 {
     "name": "Social Publisher Markdown",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "summary": "Create and update Social Publisher drafts from Markdown files",
     "category": "Marketing/Social Marketing",
     "author": "Automatify Pty Ltd",
@@ -12,6 +12,7 @@
         "security/ir.access.csv",
         "wizard/social_markdown_import_wizard_views.xml",
         "views/social_post_views.xml",
+        "views/automatify_website.xml",
     ],
     "images": ["static/description/banner.png"],
     "installable": True,
