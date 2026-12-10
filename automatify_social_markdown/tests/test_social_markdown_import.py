@@ -4,7 +4,7 @@ from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
-from odoo.tools import BinaryBytes
+from odoo.tools.binary import BinaryBytes
 
 
 class TestSocialMarkdownImport(TransactionCase):
