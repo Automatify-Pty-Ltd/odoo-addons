@@ -4,6 +4,7 @@ from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
+from odoo.tools.binary import BinaryBytes
 
 
 class TestSocialMarkdownImport(TransactionCase):
@@ -60,3 +61,13 @@ class TestSocialMarkdownImport(TransactionCase):
     def test_import_rejects_non_markdown_file(self):
         with self.assertRaises(UserError):
             self._wizard("plain text", filename="post.txt").action_import()
+
+    def test_import_odoo20_binarybytes_upload(self):
+        wizard = self.env["automatify.social.markdown.import.wizard"].create({
+            "markdown_file": BinaryBytes("# Odoo 20 draft".encode()),
+            "filename": "draft.md",
+        })
+        action = wizard.action_import()
+        post = self.env["automatify.social.post"].browse(action["res_id"])
+        self.assertEqual(post.state, "draft")
+        self.assertIn("<h1>Odoo 20 draft</h1>", post.message)

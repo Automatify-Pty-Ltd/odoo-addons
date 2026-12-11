@@ -1,3 +1,5 @@
+import re
+
 import requests
 
 from odoo import fields
@@ -30,7 +32,7 @@ class XProvider(SocialProvider):
         allowed_types = {"image/jpeg", "image/png", "image/webp"}
         if attachment.mimetype not in allowed_types:
             raise UserError("X image publishing supports JPG, PNG, and WebP files.")
-        raw = attachment.raw.content
+        raw = bytes(attachment.raw or b"")
         if not raw:
             raise UserError("The selected X image attachment is empty.")
 
@@ -158,7 +160,7 @@ class XProvider(SocialProvider):
 
         payload = response_payload.get("data") if isinstance(response_payload, dict) else None
         post_id = payload.get("id") if isinstance(payload, dict) else None
-        if not post_id:
+        if not isinstance(post_id, str) or not re.fullmatch(r"[1-9][0-9]{0,31}", post_id):
             raise AmbiguousPublishError(
                 "X accepted the publication request but did not return a post id. "
                 "Verify the post on X before attempting any retry."
@@ -166,7 +168,7 @@ class XProvider(SocialProvider):
         username = (account.handle or "").lstrip("@")
         external_url = (
             f"https://x.com/{username}/status/{post_id}"
-            if username
+            if re.fullmatch(r"[A-Za-z0-9_]{1,15}", username)
             else f"https://x.com/i/web/status/{post_id}"
         )
         return ProviderPublishResult(

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_automatify_website" model="ir.actions.act_url">
+        <field name="name">X (Free)</field>
+        <field name="url">https://automatify.com.au/?utm_source=odoo_addon&amp;utm_medium=referral&amp;utm_campaign=odoo_social_free&amp;utm_content=automatify_social_x</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_automatify_website_link" name="X (Free)"
+              parent="automatify_social.menu_automatify_website" action="action_automatify_website" sequence="30"/>
+</odoo>

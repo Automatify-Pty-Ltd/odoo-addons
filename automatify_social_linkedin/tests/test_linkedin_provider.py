@@ -215,3 +215,11 @@ class TestLinkedInProvider(TransactionCase):
 
         self.assertEqual(self.account.connection_state, "error")
         self.assertIn("403", self.account.last_error)
+
+    @patch("odoo.addons.automatify_social_linkedin.providers.linkedin.requests.post")
+    def test_201_without_a_valid_post_urn_is_an_unknown_outcome(self, post_request):
+        for headers in ({}, {"x-restli-id": "unknown/path"}):
+            with self.subTest(headers=headers):
+                post_request.return_value = Mock(status_code=201, text="", headers=headers)
+                with self.assertRaises(AmbiguousPublishError):
+                    self.account._get_social_provider().publish(self.account, self.post)
