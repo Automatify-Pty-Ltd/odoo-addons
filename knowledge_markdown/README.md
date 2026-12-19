@@ -97,3 +97,7 @@ Markdown is converted to HTML and sanitized before storage.
 AGPL-3.0-or-later.
 
 Copyright 2026 Automatify Pty Ltd.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=knowledge_markdown) for help with this module.
