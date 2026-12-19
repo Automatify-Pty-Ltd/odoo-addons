@@ -54,7 +54,7 @@ jobs:
           from pathlib import Path
 
           fields = Path(sys.argv[1]).read_bytes().split(b"\0")[:-1]
-          allowed = re.compile(rb"(?:[a-z0-9_]+/)?README\.md|docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:md|rst)")
+          allowed = re.compile(rb"(?:[a-z0-9_]+/)?README\.md|docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:md|rst)|[a-z0-9_]+/static/description/index\.html")
           docs_only = bool(fields) and len(fields) % 2 == 0
           for meta, path in zip(fields[::2], fields[1::2]):
               words = meta.split()
@@ -70,7 +70,7 @@ jobs:
           PYTHON
           if grep -qx 'docs_only=true' "$GITHUB_OUTPUT"; then
             git diff --check "$base" HEAD
-            echo 'Documentation only: installation tests are not needed.'
+            echo 'Documentation or store description only: installation tests are not needed.'
           fi
 
       - name: Build pinned Odoo 20 test image
