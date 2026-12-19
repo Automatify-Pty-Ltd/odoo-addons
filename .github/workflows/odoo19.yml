@@ -27,7 +27,52 @@ jobs:
       - name: Check out addon repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 0
           persist-credentials: false
+
+      # Keep the required check present for docs-only changes.
+      - name: Classify documentation-only changes
+        id: scope
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base="$BEFORE"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base="$(git rev-parse --verify HEAD^1 2>/dev/null || true)"
+          fi
+          if [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git diff --raw --no-renames -z "$base" HEAD > "$RUNNER_TEMP/odoo-ci.changed"
+          python3 - "$RUNNER_TEMP/odoo-ci.changed" <<'PYTHON'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          fields = Path(sys.argv[1]).read_bytes().split(b"\0")[:-1]
+          allowed = re.compile(rb"(?:[a-z0-9_]+/)?README\.md|docs/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:md|rst)|[a-z0-9_]+/static/description/index\.html")
+          docs_only = bool(fields) and len(fields) % 2 == 0
+          for meta, path in zip(fields[::2], fields[1::2]):
+              words = meta.split()
+              docs_only = docs_only and (
+                  len(words) == 5
+                  and words[0] in (b":000000", b":100644")
+                  and words[1] in (b"000000", b"100644")
+                  and words[4] in (b"A", b"M", b"D")
+                  and allowed.fullmatch(path) is not None
+              )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"docs_only={str(docs_only).lower()}", file=output)
+          PYTHON
+          if grep -qx 'docs_only=true' "$GITHUB_OUTPUT"; then
+            git diff --check "$base" HEAD
+            echo 'Documentation or store description only: installation tests are not needed.'
+          fi
 
       - name: Verify Knowledge Markdown has no OCA runtime coupling
         shell: bash
@@ -40,6 +85,7 @@ jobs:
           fi
 
       - name: Build pinned Odoo 19 test image
+        if: steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -57,6 +103,7 @@ jobs:
             "$RUNNER_TEMP"
 
       - name: Start PostgreSQL
+        if: steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -79,6 +126,7 @@ jobs:
           exit 1
 
       - name: Test Markdown Core and standalone Knowledge Markdown
+        if: steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -98,6 +146,7 @@ jobs:
             --log-level=test
 
       - name: Test Social Publisher Markdown integration
+        if: steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -117,6 +166,7 @@ jobs:
             --log-level=test
 
       - name: Verify full free stack co-installs
+        if: steps.scope.outputs.docs_only != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -135,11 +185,11 @@ jobs:
             --log-level=info
 
       - name: Show database logs on failure
-        if: failure()
+        if: failure() && steps.scope.outputs.docs_only != 'true'
         run: docker logs db || true
 
       - name: Clean up
-        if: always()
+        if: always() && steps.scope.outputs.docs_only != 'true'
         run: |
           docker rm --force db 2>/dev/null || true
           docker network rm odoo19-ci 2>/dev/null || true
