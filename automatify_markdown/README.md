@@ -25,3 +25,7 @@ It has no Knowledge or Social Publisher models, menus, or provider integrations.
 - Python `Markdown>=3.5,<4`
 
 LGPL-3.0.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=automatify_markdown) for help with this module.
