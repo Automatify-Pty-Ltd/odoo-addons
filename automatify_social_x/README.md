@@ -50,3 +50,7 @@ the user publishes or when a scheduled post becomes due.
 
 Secret-at-rest encryption/key management is a deployment responsibility before
 using sensitive production accounts.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=automatify_social_x) for help with this module.

@@ -106,3 +106,7 @@ AGPL-3.0-or-later. This matches the license requirements of the OCA
 `document_page` dependency.
 
 Copyright 2026 Automatify Pty Ltd.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=knowledge_markdown) for help with this module.

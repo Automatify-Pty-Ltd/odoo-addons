@@ -88,3 +88,7 @@ organization in that provider's developer portal.
 
 The release source is published from the public `Automatify-Pty-Ltd/odoo-addons`
 repository. Internal deployment automation is intentionally not part of this addon.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=automatify_social) for help with this module.
