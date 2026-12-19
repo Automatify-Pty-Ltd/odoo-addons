@@ -72,3 +72,7 @@ Production deployments should additionally use HTTPS, normal Odoo hardening, rev
 ## License
 
 AGPL-3.0, matching the open-source addon repository.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=external_app_connect) for help with this module.

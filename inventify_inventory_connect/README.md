@@ -49,3 +49,7 @@ All Inventory reads run as the connected Odoo user, so Odoo ACLs and record rule
 ## Licensing
 
 AGPL-3.0. The Odoo-side trust bridge is intentionally open source. Inventify's paid Team plan remains the commercial product; future managed features such as hosted connector administration, enterprise policies, audit dashboards, webhook delivery, and managed token rotation can be commercial without hiding the credential-handling module from customers.
+
+## Support
+
+[Contact Automatify](https://automatify.com.au/contact/?utm_source=github&utm_medium=documentation&utm_campaign=odoo_module_support&utm_content=inventify_inventory_connect) for help with this module.
